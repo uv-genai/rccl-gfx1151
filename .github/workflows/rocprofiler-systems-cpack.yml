@@ -118,7 +118,7 @@ jobs:
 
     steps:
       - name: Free Disk Space
-        uses: jlumbroso/free-disk-space@v1.2.0
+        uses: jlumbroso/free-disk-space@v1.3.1
         with:
             tool-cache: false
             android: true
@@ -127,7 +127,7 @@ jobs:
             large-packages: false
             swap-storage: false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             projects/rocprofiler-systems
@@ -172,7 +172,7 @@ jobs:
 
       - name: STGZ Artifacts
         timeout-minutes: 10
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rocprofiler-systems-stgz-${{ matrix.os-distro }}-${{ matrix.os-version }}-rocm-${{ matrix.rocm-version }}-installer
           path: |
@@ -199,7 +199,7 @@ jobs:
           done
 
       - name: Upload STGZ Release Assets
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
         with:
           fail_on_unmatched_files: True
